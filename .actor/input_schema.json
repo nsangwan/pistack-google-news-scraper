@@ -1,0 +1,99 @@
+{
+  "title": "Google News RSS & Article Intelligence Scraper input",
+  "description": "Choose keyword, topic, or geographic Google News feeds and optional article extraction.",
+  "type": "object",
+  "schemaVersion": 1,
+  "properties": {
+    "queries": {
+      "title": "Keyword queries",
+      "description": "Search terms or Google News queries. Supports exact phrases, site: filters, and date operators. Set to [] for topic or location feeds only.",
+      "type": "array",
+      "editor": "stringList",
+      "default": ["artificial intelligence"],
+      "prefill": ["artificial intelligence"],
+      "items": { "type": "string", "pattern": "\\S" }
+    },
+    "topics": {
+      "title": "News topics",
+      "description": "Select regional top stories or one or more Google News topics.",
+      "type": "array",
+      "editor": "select",
+      "default": [],
+      "items": {
+        "type": "string",
+        "enum": ["TOP_STORIES", "WORLD", "BUSINESS", "TECHNOLOGY", "SCIENCE", "HEALTH", "SPORTS", "ENTERTAINMENT", "NATION"]
+      }
+    },
+    "geoLocations": {
+      "title": "Locations",
+      "description": "Cities or countries for geographic feeds, such as San Francisco or India.",
+      "type": "array",
+      "editor": "stringList",
+      "default": [],
+      "items": { "type": "string", "pattern": "\\S" }
+    },
+    "language": {
+      "title": "Language",
+      "description": "Two-letter language code, such as en or es.",
+      "type": "string",
+      "editor": "textfield",
+      "pattern": "^[A-Za-z]{2}$",
+      "default": "en"
+    },
+    "country": {
+      "title": "Country",
+      "description": "Uppercase two-letter country code for the Google News edition, such as US or IN.",
+      "type": "string",
+      "editor": "textfield",
+      "pattern": "^[A-Z]{2}$",
+      "default": "US"
+    },
+    "timeRange": {
+      "title": "Publication window",
+      "description": "Filter by publication time. Explicit when:, before:, or after: operators take precedence for their keyword query.",
+      "type": "string",
+      "editor": "select",
+      "enum": ["all", "1h", "24h", "7d", "30d"],
+      "default": "7d"
+    },
+    "maxArticles": {
+      "title": "Maximum articles",
+      "description": "Maximum number of unique articles to write across all feeds.",
+      "type": "integer",
+      "editor": "number",
+      "minimum": 1,
+      "maximum": 10000,
+      "default": 100
+    },
+    "deduplicateByTitle": {
+      "title": "Deduplicate by title",
+      "description": "Also drop repeated headlines after removing the publisher suffix. Article IDs are always deduplicated.",
+      "type": "boolean",
+      "editor": "checkbox",
+      "default": true
+    },
+    "resolvePublisherUrl": {
+      "title": "Resolve publisher URLs",
+      "description": "Try to resolve Google News links to the original publisher URL.",
+      "type": "boolean",
+      "editor": "checkbox",
+      "default": false
+    },
+    "extractArticleContent": {
+      "title": "Extract article content",
+      "description": "Resolve publisher URLs and extract article text, Markdown, image URL, and word count from accessible HTML.",
+      "type": "boolean",
+      "editor": "checkbox",
+      "default": false
+    },
+    "concurrency": {
+      "title": "Publisher request concurrency",
+      "description": "Maximum number of articles enriched in parallel.",
+      "type": "integer",
+      "editor": "number",
+      "minimum": 1,
+      "maximum": 10,
+      "default": 5
+    }
+  }
+}

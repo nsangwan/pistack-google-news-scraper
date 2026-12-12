@@ -1,0 +1,41 @@
+{
+  "name": "google-news-scraper",
+  "version": "1.0.0",
+  "main": "dist/main.js",
+  "scripts": {
+    "test": "vitest run",
+    "build": "tsc -p tsconfig.json",
+    "start": "node --max-old-space-size=128 dist/main.js",
+    "smoke": "npm run build --silent && node --max-old-space-size=128 scripts/smoke.mjs"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/nsangwan/pistack-google-news-scraper.git"
+  },
+  "bugs": {
+    "url": "https://github.com/nsangwan/pistack-google-news-scraper/issues"
+  },
+  "homepage": "https://github.com/nsangwan/pistack-google-news-scraper#readme",
+  "description": "",
+  "dependencies": {
+    "@mozilla/readability": "^0.6.0",
+    "apify": "^4.0.0",
+    "cheerio": "^1.2.0",
+    "fast-xml-parser": "^5.12.1",
+    "ipaddr.js": "^2.5.0",
+    "linkedom": "^0.18.15",
+    "turndown": "^7.2.5",
+    "undici": "^7.30.5"
+  },
+  "devDependencies": {
+    "@types/node": "^22.20.8",
+    "@types/turndown": "^5.0.6",
+    "typescript": "^5.9.3",
+    "vitest": "^5.1.2"
+  },
+  "type": "module",
+  "engines": {
+    "node": "^22.15.0"
+  },
+  "private": true
+}

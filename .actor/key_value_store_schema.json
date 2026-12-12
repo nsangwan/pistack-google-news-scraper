@@ -1,0 +1,11 @@
+{
+  "actorKeyValueStoreSchemaVersion": 1,
+  "title": "Google News run records",
+  "collections": {
+    "summary": {
+      "key": "SUMMARY",
+      "title": "Run summary",
+      "description": "Feed and article counts, publisher errors, spending-limit status, and elapsed time."
+    }
+  }
+}

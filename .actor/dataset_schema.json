@@ -1,0 +1,185 @@
+{
+  "actorSpecification": 1,
+  "fields": {
+    "$schema": "http://json-schema.org/draft-07/schema#",
+    "type": "object",
+    "properties": {
+      "id": {
+        "type": "string",
+        "description": "Stable article identifier derived from the RSS GUID or link."
+      },
+      "queryOrFeed": {
+        "type": "string",
+        "description": "Input query, topic, or location that produced this item."
+      },
+      "feedType": {
+        "type": "string",
+        "description": "Type of Google News feed.",
+        "enum": [
+          "search",
+          "topic",
+          "geo"
+        ]
+      },
+      "title": {
+        "type": "string",
+        "description": "RSS title, including its publisher suffix when present."
+      },
+      "cleanTitle": {
+        "type": "string",
+        "description": "Headline with the publisher suffix removed."
+      },
+      "sourceName": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "description": "Publisher name supplied by the RSS feed."
+      },
+      "sourceUrl": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "description": "Publisher homepage supplied by the RSS feed."
+      },
+      "googleNewsUrl": {
+        "type": "string",
+        "description": "Article link from Google News RSS."
+      },
+      "publisherUrl": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "description": "Resolved article URL, or the Google News URL if resolution fails."
+      },
+      "publishedAt": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "description": "Publication time in ISO 8601 UTC."
+      },
+      "snippet": {
+        "type": "string",
+        "description": "HTML-stripped text from the RSS description."
+      },
+      "articleText": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "description": "Extracted article text."
+      },
+      "articleMarkdown": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "description": "Extracted article in Markdown."
+      },
+      "wordCount": {
+        "type": [
+          "integer",
+          "null"
+        ],
+        "description": "Word count of the extracted article text.",
+        "minimum": 0
+      },
+      "imageUrl": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "description": "Open Graph article image URL."
+      },
+      "language": {
+        "type": "string",
+        "description": "Two-letter language code requested for the feed."
+      },
+      "country": {
+        "type": "string",
+        "description": "Two-letter country code requested for the feed."
+      },
+      "scrapedAt": {
+        "type": "string",
+        "description": "Time the feed was scraped, in ISO 8601 UTC."
+      }
+    },
+    "required": [
+      "id",
+      "queryOrFeed",
+      "feedType",
+      "title",
+      "cleanTitle",
+      "sourceName",
+      "sourceUrl",
+      "googleNewsUrl",
+      "publisherUrl",
+      "publishedAt",
+      "snippet",
+      "articleText",
+      "articleMarkdown",
+      "wordCount",
+      "imageUrl",
+      "language",
+      "country",
+      "scrapedAt"
+    ]
+  },
+  "views": {
+    "articles": {
+      "title": "Articles",
+      "transformation": {
+        "fields": [
+          "cleanTitle",
+          "sourceName",
+          "publishedAt",
+          "queryOrFeed",
+          "feedType",
+          "googleNewsUrl",
+          "publisherUrl",
+          "wordCount"
+        ]
+      },
+      "display": {
+        "component": "table",
+        "properties": {
+          "cleanTitle": {
+            "label": "Headline",
+            "format": "text"
+          },
+          "sourceName": {
+            "label": "Publisher",
+            "format": "text"
+          },
+          "publishedAt": {
+            "label": "Published",
+            "format": "date"
+          },
+          "queryOrFeed": {
+            "label": "Query or feed",
+            "format": "text"
+          },
+          "feedType": {
+            "label": "Feed type",
+            "format": "text"
+          },
+          "googleNewsUrl": {
+            "label": "Google News",
+            "format": "link"
+          },
+          "publisherUrl": {
+            "label": "Publisher link",
+            "format": "link"
+          },
+          "wordCount": {
+            "label": "Words",
+            "format": "number"
+          }
+        }
+      }
+    }
+  }
+}
